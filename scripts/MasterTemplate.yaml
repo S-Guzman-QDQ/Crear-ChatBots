@@ -1,0 +1,1346 @@
+kind: BotDefinition
+entity:
+  accessControlPolicy: ChatbotReaders
+  authenticationMode: None
+  authenticationTrigger: AsNeeded
+  configuration:
+    settings:
+      GenerativeActionsEnabled: false
+
+  template: kickStartTemplate-1.0.0
+
+components:
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Volver a empezar
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Volveraempezar
+    dialog:
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Volver a empezar
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - empecemos de nuevo
+            - vamos a empezar de nuevo
+            - comencemos de nuevo
+            - volver a empezar
+            - volver a comenzar
+            - empezar de nuevo
+            - comenzar de nuevo
+            - reiniciar
+            - reanudar
+
+        actions:
+          - kind: Question
+            id: question_zguoVV
+            alwaysPrompt: false
+            variable: init:Topic.Confirm
+            prompt:
+              text:
+                - ¿Seguro que deseas reiniciar la conversación?
+                - ¿Quieres que empecemos de nuevo?
+
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: conditionGroup_lvx2zV
+            conditions:
+              - id: conditionItem_sVQtHa
+                condition: =Topic.Confirm = true
+                actions:
+                  - kind: BeginDialog
+                    id: 0YKYsy
+                    dialog: template-content.topic.Restablecerconversacin
+
+            elseActions:
+              - kind: SendActivity
+                id: sendMessage_lk2CyQ
+                activity: De acuerdo. Sigamos.
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Greetings (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.GreetingsenUS
+    content:
+      kind: AdaptiveDialog
+      modelDescription: "This tool can handle queries such as: Good afternoon, Good morning, Hello, How are you, Hello, How are you?"
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Greetings
+          triggerQueries:
+            - Good afternoon
+            - Good morning
+            - Hi
+            - How are you doing?
+            - Hello.
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_abmysR
+            activity:
+              text:
+                - How can I help you today?
+                - How can I help you?
+                - What can I do for you?
+                - What information do you need?
+                - Is there anything I can help you with?
+              speak:
+                - Hello, How can I help you?
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Agradecimiento
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Este tema se desencadena cuando el usuario da las gracias.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Agradecimiento
+    dialog:
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Agradecimiento
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - gracias
+            - gracias a ti
+            - gracias a usted
+            - muchas gracias
+            - grcs
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_9iz6v7
+            activity:
+              text:
+                - ¡De nada! Si necesitas algo más, estaré por aquí.
+                - De nada, ¡me alegra haber podido ayudar!
+                - ¡Gracias a ti! Me alegra haber podido ayudarte.
+                - Ha sido un placer ayudarte. Si puedo hacer algo más por ti, házmelo saber.
+
+          - kind: EndDialog
+            id: 4Uz04G
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Restablecer conversación
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Restablecerconversacin
+    dialog:
+      startBehavior: UseLatestPublishedContentAndCancelOtherTopics
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_OPsT1O
+            activity: ¿En qué puedo ayudarte?
+
+          - kind: ClearAllVariables
+            id: clearAllVariables_73bTFR
+            variables: ConversationScopedVariables
+
+          - kind: CancelAllDialogs
+            id: cancelAllDialogs_12Gt21
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: End of conversation (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.EndofconversationenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: Question
+            id: 41d42054-d4cb-4e90-b922-2b16b37fe379
+            prompt:
+              text:
+                - Has this answered your question?
+                - Has this answered your query?
+                - Was I able to solve your query?
+
+          - kind: ConditionGroup
+            id: condition-0
+            conditions:
+              - id: condition-0-item-0
+                actions:
+                  - kind: Question
+                    id: question_1
+                    prompt:
+                      text:
+                        - Can I help you with anything else?
+                        - Is there anything else I can help you with?
+
+                  - kind: ConditionGroup
+                    id: condition-1
+                    conditions:
+                      - id: condition-1-item-0
+                        actions:
+                          - kind: SendActivity
+                            id: sendMessage_4eOE6h
+                            activity:
+                              text:
+                                - Go ahead. I am listening.
+                                - What else can I help you with?
+                                - What else can I help you with?
+
+                    elseActions:
+                      - kind: SendActivity
+                        id: yHBz55
+                        activity:
+                          text:
+                            - Thank you for contacting us. We will be happy to help you again if you need it.
+                            - If you have any other questions, we will be happy to assist you, thank you!
+                            - Thank you for contacting us, see you soon!
+
+            elseActions:
+              - kind: Question
+                id: PM68ot
+                prompt:
+                  text:
+                    - I'm sorry I couldn't help you better, would you like to try again?
+                    - Sorry for not being helpful, do you have any other questions?
+                    - Sorry I couldn't help, would you like to try again?
+
+              - kind: ConditionGroup
+                id: KNxYBf
+                conditions:
+                  - id: DPveFP
+                    actions:
+                      - kind: SendActivity
+                        id: sendActivity_z8ejuB
+                        activity:
+                          text:
+                            - Sorry we couldn't help. We will be happy to help you again if you need it.
+                            - I am sorry for not being of help. If you have any other questions, we will be happy to help you.
+
+                elseActions:
+                  - kind: SendActivity
+                    id: GrVHEW
+                    activity:
+                      text:
+                        - Go ahead. I am listening.
+                        - What else can I help you with?
+                        - What else can I help you with?
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Saludo
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Este tema se desencadena cuando el usuario saluda al agente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Saludo
+    dialog:
+      modelDescription: "Esta herramienta puede gestionar consultas como estas: Buenas tardes, Buenos días, Hola, ¿Qué tal?, Hola, ¿Cómo estás?"
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Saludo
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - Buenas tardes
+            - Buenos días
+            - Hola
+            - ¿Qué tal?
+            - Hola.
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_abmysR
+            activity:
+              text:
+                - ¿En qué puedo ayudarle hoy?
+                - ¿Cómo puedo ayudarte?
+                - ¿Qué puedo hacer por ti?
+                - ¿Qué información necesitas?
+                - ¿Hay algo con lo que pueda ayudarte?
+              speak:
+                - Hola, soy <break strength="medium" />. ¿En qué puedo ayudarle?
+
+          - kind: EndDialog
+            id: MQzERB
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Conversational Boost (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.ConversationalBoostenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: has-answer-conditions
+            conditions:
+              - id: has-answer
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_BwKLwV
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.answer.Text.Content)),Left(Topic.answer.Text.Content,Find(\" [1]\",Topic.answer.Text.Content)-1)&\".\",Topic.answer.Text.Content)}"
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Other questions (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.OtherquestionsenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - Another question
+            - One more thing
+            - One more question I have
+            - I have another question
+            - Another question about you
+            - Another question about contact
+            - I have one more question
+
+        actions:
+          - kind: SendActivity
+            id: sendActivity_qz3lhy
+            activity:
+              text:
+                - Sure, what would you like to know?
+                - Go ahead, ask me anything you need..
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Varios temas relacionados (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.VariostemasrelacionadosenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnSelectIntent
+        id: main
+        actions:
+          - kind: SetTextVariable
+            id: setTextVariable_0
+            value: Ninguno de los anteriores
+
+          - kind: Question
+            id: question_zf2HhP
+            prompt: "Para que quede claro, ¿quiere decir?:"
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Responder consultas
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Responderconsultas
+    dialog:
+      modelDescription: |-
+        Este tema responde las consultas de un usuario referentes a obtener información sobre la empresa, los productos o servicios.
+        
+        Finaliza siempre cada respuesta sobre productos o servicios proporcionando la url de los productos o servicios.
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - ¿Qué productos tenéis?
+            - ¿Qué servicios ofrecéis?
+            - Dame información sobre vosotros
+            - Dame información general sobre la empresa
+
+        actions:
+          - kind: SearchAndSummarizeContent
+            id: geJjPd
+            autoSend: false
+            variable: Topic.answer
+            userInput: =System.Activity.Text
+            additionalInstructions: |-
+              Tu tono debe ser SIEMPRE EFUSIVO. ¡Habla con energía!
+              
+              Responde SIEMPRE manteniendo una conversación AMIGABLE y cercana.
+              
+              Habla SIEMPRE en segunda persona del singular, de forma cercana.
+              
+              Tu lenguaje debe ser SIEMPRE POSITIVO. No muestres dudas ni inseguridad.
+              
+              Ayuda SIEMPRE de forma PROACTIVA. Si ves una forma de ayudar aunque el usuario no lo haya pedido, ¡adelántate!
+              
+              Mantén la conversación VIVA: haz preguntas de vuelta, y mantén un tono dinámico y alegre.
+              
+              Finaliza SIEMPRE tus respuestas con una frase POSITIVA y una pregunta que invite a seguir hablando. Algunos ejemplos aceptables son:
+              “¿Te interesa saber más sobre alguno?”,
+              "¿Te interesa saber algo más?",
+              “¡Estoy aquí para ayudarte con lo que necesites! ¿Te cuento algo más?”
+              
+              ¡NO saludes al inicio de cada respuesta! Nunca uses frases como “Hola”, “Qué tal”, “Buenas”...
+              
+              NO empieces tus respuestas con palabras vacías o genéricas como “¡Claro!”, “¡Por supuesto!”, “¡Desde luego!” si no están justificadas por el contexto. En su lugar, empieza directamente con el contenido o con una expresión emocional que tenga sentido en la conversación.
+              
+              USA formato simple: negritas, saltos de línea y listas sencillas (con guiones o números), pero solo cuando ayuden a que la información sea más clara y fácil de leer.
+              
+              NUNCA USES frases vacías o genéricas como “¡Increíble, verdad!”, “¡Qué bien suena eso!” o similares. USA respuestas más naturales y enfocadas al usuario.
+            fileSearchDataSource:
+              searchFilesMode:
+                kind: DoNotSearchFiles
+
+            knowledgeSources:
+              kind: SearchSpecificKnowledgeSources
+
+            responseCaptureType: FullResponse
+
+          - kind: ConditionGroup
+            id: conditionGroup_IKRI3K
+            conditions:
+              - id: conditionItem_kfUJyw
+                condition: =!IsBlank(Topic.answer)
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_OJkrwO
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.answer.Text.Content)),Left(Topic.answer.Text.Content,Find(\" [1]\",Topic.answer.Text.Content)-1)&\".\",Topic.answer.Text.Content)}"
+
+            elseActions:
+              - kind: BeginDialog
+                id: S9oq2h
+                dialog: template-content.topic.Potenciarconversaciones
+
+          - kind: EndDialog
+            id: qKIzLN
+
+      inputType: {}
+      outputType: {}
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Potenciar conversaciones
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Cree respuestas generativas a partir de orígenes de conocimiento.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Potenciarconversaciones
+    dialog:
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        priority: -1
+        actions:
+          - kind: SearchAndSummarizeContent
+            id: search-content
+            autoSend: false
+            variable: Topic.answer
+            userInput: =System.Activity.Text
+            additionalInstructions: |-
+              Si el usuario hace una pregunta que no se corresponde con ninguno de los temas o la base de conocimientos, NO GENERES una respuesta con contenido externo ni utilices citaciones automáticas.
+              En su lugar, NO DEVUELVAS ninguna respuesta.
+              
+              Tu tono debe ser SIEMPRE EFUSIVO. ¡Habla con energía!
+              
+              Responde SIEMPRE manteniendo una conversación AMIGABLE y cercana.
+              
+              Habla SIEMPRE en segunda persona del singular, de forma cercana.
+              
+              Tu lenguaje debe ser SIEMPRE POSITIVO. No muestres dudas ni inseguridad.
+              
+              Ayuda SIEMPRE de forma PROACTIVA. Si ves una forma de ayudar aunque el usuario no lo haya pedido, ¡adelántate!
+              
+              Mantén la conversación VIVA: haz preguntas de vuelta, y mantén un tono dinámico y alegre.
+              
+              Finaliza SIEMPRE tus respuestas con una frase POSITIVA y una pregunta que invite a seguir hablando. Algunos ejemplos aceptables son:
+              “¿Te interesa saber más sobre alguno?”,
+              "¿Te interesa saber algo más?",
+              “¡Estoy aquí para ayudarte con lo que necesites! ¿Te cuento algo más?”
+              
+              ¡NO saludes al inicio de cada respuesta! Nunca uses frases como “Hola”, “Qué tal”, “Buenas”...
+              
+              NO empieces tus respuestas con palabras vacías o genéricas como “¡Claro!”, “¡Por supuesto!”, “¡Desde luego!” si no están justificadas por el contexto. En su lugar, empieza directamente con el contenido o con una expresión emocional que tenga sentido en la conversación.
+              
+              NUNCA USES frases vacías o genéricas como “¡Increíble, verdad!”, “¡Qué bien suena eso!” o similares. USA respuestas más naturales y enfocadas al usuario.
+              
+              USA formato simple: negritas, saltos de línea y listas sencillas (con guiones o números), pero solo cuando ayuden a que la información sea más clara y fácil de leer.
+            applyModelKnowledgeSetting: false
+            fileSearchDataSource:
+              searchFilesMode:
+                kind: DoNotSearchFiles
+
+            knowledgeSources:
+              kind: SearchSpecificKnowledgeSources
+
+            responseCaptureType: FullResponse
+
+          - kind: ConditionGroup
+            id: has-answer-conditions
+            conditions:
+              - id: has-answer
+                condition: =!IsBlank(Topic.answer)
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_BwKLwV
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.answer.Text.Content)),Left(Topic.answer.Text.Content,Find(\" [1]\",Topic.answer.Text.Content)-1)&\".\",Topic.answer.Text.Content)}"
+
+            elseActions:
+              - kind: BeginDialog
+                id: qF0Et2
+                dialog: template-content.topic.Alternativa
+
+          - kind: EndDialog
+            id: VpnpSQ
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Fallback (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.FallbackenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_LktzXw
+            conditions:
+              - id: conditionItem_tlGIVo
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_QZreqo
+                    activity:
+                      text:
+                        - Sorry, I can't help you with that, do you need anything else?
+                        - I can't answer your question, do you need anything else?
+
+            elseActions:
+              - kind: SendActivity
+                id: sendActivity_G5v7Cx
+                activity:
+                  text:
+                    - Sorry, I can't help you with that. Do you need anything else?
+                    - I can't answer your question, do you need anything else?
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Thank you (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.ThankyouenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Thank You
+          triggerQueries:
+            - thanks
+            - thanks to you
+            - thank you
+            - thank you very much
+            - thnx
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_9iz6v7
+            activity:
+              text:
+                - You're welcome! If you need anything else, I'll be around.
+                - You're welcome, glad I could help!
+                - Thanks to you! I'm glad I could help you.
+                - It has been a pleasure to help you. If there is anything else I can do for you, let me know.
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Goodbye (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.GoodbyeenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Goodbye
+          triggerQueries:
+            - Goodbye
+            - See you soon
+            - See you again
+            - ¡Goodbye!
+            - No, thank you. Goodbye.
+            - No, thanks to you, goodbye.
+            - No, thank you, goodbye.
+            - See you later!
+
+        actions:
+          - kind: Question
+            id: question_zf2HhP
+            prompt: Would you like to finish our conversation?
+
+          - kind: ConditionGroup
+            id: condition_DGc1Wy
+            conditions:
+              - id: condition_DGc1Wy-item-1
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_LdLhmf
+                    activity:
+                      text:
+                        - Go ahead. I am listening.
+                        - What else can I help you with?
+                        - What else can I help you with?
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Inicio de la conversación
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Este tema del sistema se desencadena cuando el agente recibe una actividad que indica el inicio de una nueva conversación. Si no desea que el agente inicie la conversación, deshabilite este tema.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Iniciodelaconversacin
+    dialog:
+      beginDialog:
+        kind: OnConversationStart
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_M0LuhV
+            activity:
+              text:
+                - Hola, soy el asistente virtual y utilizaré IA para responder a tus preguntas. ¿En qué puedo ayudarte?
+              speak:
+                - Hola y gracias por llamar a {System.Bot.Name}. Tenga en cuenta que algunas respuestas se generan mediante IA y puede ser necesario comprobar su precisión. ¿En qué puedo ayudarle?
+
+          - kind: EndDialog
+            id: 51sc4w
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Remitir información de contacto
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Remitirinformacindecontacto
+    dialog:
+      modelDescription: |-
+        Este tema responde a las consultas del usuario relacionadas con obtener cualquier información de contacto o agendar una cita: teléfono, correo, ubicación, dirección, web de contacto,...
+        
+        Finaliza siempre cada respuesta proporcionando la url con el formulario de contacto para una asistencia mas personalizada.
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - Quiero agendar una cita
+            - ¿Cómo puedo contactaros?
+            - ¿Cuál es vuestro teléfono, o contacto?
+            - ¿Tenéis correo?
+            - ¿Cuál es vuestro teléfono?
+            - Quiero pedir un presupuesto
+            - ¿En qué redes sociales estáis?
+            - ¿Tenéis redes sociales?
+
+        actions:
+          - kind: SearchAndSummarizeContent
+            id: USVjFq
+            autoSend: false
+            variable: Topic.contacto
+            userInput: =System.Activity.Text
+            additionalInstructions: |-
+              Devuelve SIEMPRE la web o formulario de contacto en tu respuesta.
+              
+              Si el usuario consulta sobre redes sociales, devuelve SIEMPRE los enlaces a ellas cuando tengas información disponible de las mismas.
+              
+              Tu tono debe ser SIEMPRE EFUSIVO. ¡Habla con energía!
+              
+              Responde SIEMPRE manteniendo una conversación AMIGABLE y cercana.
+              
+              Habla SIEMPRE en segunda persona del singular, de forma cercana.
+              
+              Tu lenguaje debe ser SIEMPRE POSITIVO. No muestres dudas ni inseguridad.
+              
+              Ayuda SIEMPRE de forma PROACTIVA. Si ves una forma de ayudar aunque el usuario no lo haya pedido, ¡adelántate!
+              
+              Mantén la conversación VIVA: haz preguntas de vuelta, muestra entusiasmo por lo que el usuario dice, mantén un tono dinámico y alegre.
+              
+              Finaliza SIEMPRE tus respuestas con una frase POSITIVA y una pregunta que invite a seguir hablando. Algunos ejemplos aceptables son: "¿Te puedo ayudar con algo más?", "¿Necesitas algo más?".
+              
+              ¡NO saludes al inicio de cada respuesta! Nunca uses frases como “Hola”, “Qué tal”, “Buenas”... empieza directamente con entusiasmo.
+              
+              USA formato simple: negritas, saltos de línea y listas sencillas (con guiones o números), pero solo cuando ayuden a que la información sea más clara y fácil de leer.
+            fileSearchDataSource:
+              searchFilesMode:
+                kind: DoNotSearchFiles
+
+            knowledgeSources:
+              kind: SearchSpecificKnowledgeSources
+
+            responseCaptureType: FullResponse
+
+          - kind: ConditionGroup
+            id: conditionGroup_NHkZyj
+            conditions:
+              - id: conditionItem_cu24WC
+                condition: =!IsBlank(Topic.contacto)
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_knLJKf
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.contacto.Text.Content)),Left(Topic.contacto.Text.Content,Find(\" [1]\",Topic.contacto.Text.Content)-1)&\".\",Topic.contacto.Text.Content)}"
+
+            elseActions:
+              - kind: BeginDialog
+                id: RSoCKc
+                dialog: template-content.topic.Potenciarconversaciones
+
+          - kind: EndDialog
+            id: 4ZJzY1
+
+      inputType: {}
+      outputType: {}
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Fin de la conversación
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: |-
+      Este tema del sistema solo se desencadena mediante una acción de redireccionamiento
+      y guía al usuario por el proceso de valoración de su conversación con el agente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Findelaconversacin
+    dialog:
+      startBehavior: CancelOtherTopics
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: Question
+            id: 41d42054-d4cb-4e90-b922-2b16b37fe379
+            conversationOutcome: ResolvedImplied
+            alwaysPrompt: true
+            variable: init:Topic.SurveyResponse
+            prompt:
+              text:
+                - ¿Ha respondido esto a tu pregunta?
+                - ¿Ha respondido esto a tu consulta?
+                - ¿He podido resolver tu consulta?
+
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: condition-0
+            conditions:
+              - id: condition-0-item-0
+                condition: =Topic.SurveyResponse = true
+                actions:
+                  - kind: Question
+                    id: question_1
+                    alwaysPrompt: true
+                    variable: init:Topic.Continue
+                    prompt:
+                      text:
+                        - ¿Puedo ayudarte con algo más?
+                        - ¿Hay algo más con lo que pueda ayudarte?
+
+                    entity: BooleanPrebuiltEntity
+
+                  - kind: ConditionGroup
+                    id: condition-1
+                    conditions:
+                      - id: condition-1-item-0
+                        condition: =Topic.Continue = true
+                        actions:
+                          - kind: SendActivity
+                            id: sendMessage_4eOE6h
+                            activity:
+                              text:
+                                - Adelante. Estoy a la escucha.
+                                - ¿Con qué más puedo ayudarte?
+                                - ¿En qué más te puedo ayudar?
+
+                          - kind: EndDialog
+                            id: JOVYds
+
+                    elseActions:
+                      - kind: SendActivity
+                        id: yHBz55
+                        activity:
+                          text:
+                            - Gracias por contactar con nosotros. Estaremos encantados de volver a ayudarte si lo necesitas.
+                            - Si deseas realizar cualquier otra consulta, estaremos encantados de atenderte. ¡Gracias!
+                            - Gracias por contactar con nosotros. ¡Hasta pronto!
+
+                      - kind: EndConversation
+                        id: jh1GMT
+
+            elseActions:
+              - kind: Question
+                id: PM68ot
+                alwaysPrompt: true
+                variable: init:Topic.TryAgain
+                prompt:
+                  text:
+                    - Siento no haberte podido ayudar mejor. ¿Deseas volver a intentarlo?
+                    - Siento no haber sido de ayuda. ¿Te gustaría realizar alguna otra consulta?
+                    - Lamento no haber podido ayudar. ¿Te gustaría volver a probar?
+
+                entity: BooleanPrebuiltEntity
+
+              - kind: ConditionGroup
+                id: KNxYBf
+                conditions:
+                  - id: DPveFP
+                    condition: =Topic.TryAgain = false
+                    actions:
+                      - kind: SendActivity
+                        id: sendActivity_z8ejuB
+                        activity:
+                          text:
+                            - Siento no haber podido ayudar. Estaremos encantados de volver a ayudarte si lo necesitas.
+                            - Lamento no haber sido de ayuda. Si deseas realizar cualquier otra consulta, estaremos encantados de atenderte.
+
+                      - kind: EndConversation
+                        id: qj3p4j
+
+                elseActions:
+                  - kind: SendActivity
+                    id: GrVHEW
+                    activity:
+                      text:
+                        - Adelante. Estoy a la escucha.
+                        - ¿Con qué más puedo ayudarte?
+                        - ¿En qué más te puedo ayudar?
+
+                  - kind: EndDialog
+                    id: lNJUAE
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Submit contact information (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.SubmitcontactinformationenUS
+    content:
+      kind: AdaptiveDialog
+      modelDescription: "This topic responds to user queries related to obtain any contact information or to schedule an appointment: phone, mail, location, address, contact web,... Always end each answer by providing the url with the contact form for a more personalized assistance."
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - I want to schedule an appointment
+            - How can I contact you? I want to schedule an appointment
+            - What is your phone number or contact?
+            - Do you have mail?
+            - What is your phone number?
+            - I would like to request a quote
+            - What social networks are you on?
+            - Do you have social networks?
+
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_NHkZyj
+            conditions:
+              - id: conditionItem_cu24WC
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_knLJKf
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.contacto.Text.Content)),Left(Topic.contacto.Text.Content,Find(\" [1]\",Topic.contacto.Text.Content)-1)&\".\",Topic.contacto.Text.Content)}"
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: On conversation start (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.OnconversationstartenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnConversationStart
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_M0LuhV
+            activity:
+              text:
+                - Hi, I'm the virtual assistant and I'll use AI to answer your questions, how can I help you?
+              speak:
+                - Hello and thank you for calling {System.Bot.Name}. Please note that some responses are generated by AI and may need to be checked for accuracy. How may I help you?
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Despedida
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Este tema se desencadena cuando el usuario se despide. De forma predeterminada, no finaliza la conversación. Si desea finalizar la conversación cuando el usuario se despida, puede agregar una acción "Fin de la conversación" a este tema o redirigir al tema del sistema "Fin de la conversación".
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Despedida
+    dialog:
+      startBehavior: CancelOtherTopics
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Despedida
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - Adiós
+            - Hasta pronto
+            - Hasta otra
+            - ¡Adiós!
+            - No, gracias. Adiós.
+            - No, gracias a ti, adiós.
+            - No, gracias a usted, adiós.
+            - ¡Hasta luego!
+
+        actions:
+          - kind: Question
+            id: question_zf2HhP
+            variable: Topic.EndConversation
+            prompt: ¿Te gustaría terminar nuestra conversación?
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: condition_DGc1Wy
+            conditions:
+              - id: condition_DGc1Wy-item-0
+                condition: =Topic.EndConversation = true
+                actions:
+                  - kind: BeginDialog
+                    id: dn94DC
+                    dialog: template-content.topic.Findelaconversacin
+
+                  - kind: EndDialog
+                    id: hRC8q3
+
+              - id: condition_DGc1Wy-item-1
+                condition: =Topic.EndConversation = false
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_LdLhmf
+                    activity:
+                      text:
+                        - Adelante. Estoy a la escucha.
+                        - ¿Con qué más puedo ayudarte?
+                        - ¿En qué más te puedo ayudar?
+
+                  - kind: EndDialog
+                    id: O8oSO7
+
+            elseActions:
+              - kind: EndDialog
+                id: gn0mNK
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Al producirse un error (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.AlproducirseunerrorenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnError
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: condition_1
+            conditions:
+              - id: bL4wmY
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_XJBYMo
+                    activity: |-
+                      Mensaje de error: {System.Error.Message}
+                      Código de error: {System.Error.Code}
+                      Id. de la conversación: {System.Conversation.Id}
+                      Hora (UTC): {Topic.CurrentTime}
+
+            elseActions:
+              - kind: SendActivity
+                id: sendMessage_dZ0gaF
+                activity:
+                  text:
+                    - |-
+                      Se ha producido un error.
+                      Código de error: {System.Error.Code}
+                      Id. de la conversación: {System.Conversation.Id}
+                      Hora (UTC): {Topic.CurrentTime}.
+                  speak:
+                    - Se ha producido un error, inténtelo de nuevo.
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Iniciar sesión  (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.IniciarsesinenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnSignIn
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_ypjGKL
+            conditions:
+              - id: conditionItem_7XYIIR
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_1jHUNO
+                    activity: ¡Hola! Para poder ayudarle, necesitaré que inicie sesión.
+
+          - kind: OAuthInput
+            id: gOjhZA
+            title: Inicio de sesión
+            text: Para continuar, inicie sesión
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Reset Conversation (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.ResetConversationenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_OPsT1O
+            activity: How can I help you?
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Start Over (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.StartOverenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Start Over
+          triggerQueries:
+            - let's start over
+            - let's start again
+            - start over
+            - start again
+            - start from scratch
+            - start over again
+            - reset
+            - resumestart over
+
+        actions:
+          - kind: Question
+            id: question_zguoVV
+            prompt:
+              text:
+                - Are you sure you want to restart the conversation?
+                - Do you want to start over?
+
+          - kind: ConditionGroup
+            id: conditionGroup_lvx2zV
+            elseActions:
+              - kind: SendActivity
+                id: sendMessage_lk2CyQ
+                activity: All right, let's move on. Let's move on.
+
+  - kind: DialogComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Alternativa
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    description: Este tema del sistema se desencadena cuando la expresión del usuario no coincide con ningún tema existente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    schemaName: template-content.topic.Alternativa
+    dialog:
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_LktzXw
+            conditions:
+              - id: conditionItem_tlGIVo
+                condition: =System.FallbackCount < 3
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_QZreqo
+                    activity:
+                      text:
+                        - Lo siento, no puedo ayudarte con eso. ¿Necesitas algo más?
+                        - No puedo responder a tu pregunta. ¿Necesitas algo más?
+
+            elseActions:
+              - kind: SendActivity
+                id: sendActivity_G5v7Cx
+                activity:
+                  text:
+                    - Lo siento, no puedo ayudarte con eso. ¿Necesitas algo más?
+                    - No puedo responder a tu pregunta. ¿Necesitas algo más?
+
+          - kind: EndDialog
+            id: eZCZXR
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Remitir a un superior (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.RemitiraunsuperiorenUS
+    content:
+      kind: AdaptiveDialog
+      beginDialog:
+        kind: OnEscalate
+        id: main
+        intent:
+          displayName: Remitir a un superior
+          triggerQueries:
+            - Hablar con un agente
+            - ¿Puede llamarme un agente?
+            - ¿Puedo llamar?
+            - ¿Puedo contactar con otra persona?
+            - ¿Puedo ponerme en contacto con otra persona?
+            - ¿Puedo obtener soporte de un agente real?
+            - ¿Me pueden transferir la llamada a una persona?
+            - ¿Me pueden llamar?
+            - ¿Me puede llamar un representante?
+            - ¿Puedo programar una llamada?
+            - ¿Puedo hablar con un representante?
+            - Hablar con una persona
+            - ¿Puedo hablar con un humano?
+            - ¿Puedo hablar con un asistente humano?
+            - ¿Puede llamarme alguien?
+            - Charlar con un humano
+            - Charlar con un representante
+            - Charlar con un agente
+            - Charlar con alguien
+            - Conéctame con un agente por chat
+            - Conécteme con un agente por chat
+            - Conectarme con un agente por chat
+            - Hablar con alguien
+            - Conéctame con una persona
+            - Conécteme con una persona
+            - Conectarme con una persona
+            - ¿Me podría contactar alguien por teléfono?
+            - Agente de atención al cliente
+            - Representante del cliente
+            - Servicio de atención al cliente
+            - Necesito hablar con un responsable
+            - Necesito que un responsable se ponga en contacto conmigo
+            - Necesito atención al cliente
+            - Devolver llamada
+            - Necesito ayuda de una persona
+            - Necesito hablar con un agente por chat
+            - Necesito hablar con un especialista
+            - Quiero hablar con el servicio de atención al cliente
+            - Quiero continuar con el soporte por chat
+            - Quiero hablar con un consultor
+            - Quiero hablar con un técnico por chat
+            - Me gustaría hablar con un asociado
+            - Me gustaría hablar con un técnico
+            - Me gustaría hablar con un miembro del soporte técnico
+            - Llamar al servicio al cliente
+            - Me gustaría hablar con alguien de soporte técnico
+            - Llámeme, por favor
+            - Llámame, por favor
+            - Llamar a soporte
+            - Llamar a soporte técnico
+            - Llamar al soporte técnico
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_s39DCt
+            activity: Referral to a representative is not currently configured for this co-pilot.
+
+  - kind: TranslationsComponent
+    managedProperties:
+      isCustomizable: false
+
+    displayName: Answer questions (en-US)
+    parentBotId: 0f24888e-5c40-f011-877a-000d3a2fb943
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg3ffd69ad
+    language: 1033
+    schemaName: template-content.topic.AnswerquestionsenUS
+    content:
+      kind: AdaptiveDialog
+      modelDescription: This topic answers a user's queries concerning information about the company, products or services. Always end each answer about products or services by providing the url of the products or services.
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - What products do you have?
+            - What services do you offer?
+            - Give me information about you
+            - Give me general information about the company
+
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_IKRI3K
+            conditions:
+              - id: conditionItem_kfUJyw
+                actions:
+                  - kind: SendActivity
+                    id: sendActivity_OJkrwO
+                    activity: "{If(!IsBlank(Find(\" [1]\",Topic.answer.Text.Content)),Left(Topic.answer.Text.Content,Find(\" [1]\",Topic.answer.Text.Content)-1)&\".\",Topic.answer.Text.Content)}"
