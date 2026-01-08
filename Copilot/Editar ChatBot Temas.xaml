@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Editar_ChatBot_2" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1488,8505" sap2010:WorkflowViewState.IdRef="Editar_ChatBot_2_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Editar_ChatBot_2" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1488,8507" sap2010:WorkflowViewState.IdRef="Editar_ChatBot_2_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -93,7 +93,7 @@
       <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Editar_ChatBot_2" sap:VirtualizedContainerService.HintSize="976,8440" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Editar_ChatBot_2" sap:VirtualizedContainerService.HintSize="976,8442" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="SummaryChecked" />
       <Variable x:TypeArguments="x:Boolean" Name="ContactoChecked" />
@@ -104,19 +104,19 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="914,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Editando temas del chatbot&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge Subir informacion de contacto" sap:VirtualizedContainerService.HintSize="914,2502" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a628fac7-a1d7-4c1c-9ceb-a5d5eb0d9ff6" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge Subir informacion de contacto" sap:VirtualizedContainerService.HintSize="914,2504" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a628fac7-a1d7-4c1c-9ceb-a5d5eb0d9ff6" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="880,2245" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="880,2247" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Topics'" sap:VirtualizedContainerService.HintSize="818,197" sap2010:WorkflowViewState.IdRef="NClick_19" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a628fac7-a1d7-4c1c-9ceb-a5d5eb0d9ff6" Version="V3">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="5" DisplayName="Click 'Topics'" sap:VirtualizedContainerService.HintSize="818,197" sap2010:WorkflowViewState.IdRef="NClick_19" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a628fac7-a1d7-4c1c-9ceb-a5d5eb0d9ff6" Timeout="60" Version="V3">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/5aae81e9-52c1-4c3e-96c8-d42ec806124a/overview" CvTextArea="614, 154, 40, 16" CvTextArgument="Topics" CvType="Text" DesignTimeRectangle="612, 151, 44, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl parentid='root' tag='SPAN' aaname='Topics' innertext='Topics' idx='1' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='root' tag='SPAN' aaname='Topics' innertext='Topics' type='' class='fui-Tab__content ___1bw8k0o fk6fouc fkhj508 figsok6 f1i3iumi f1a3p1vp f1bwptpd fwpfdsa f16hsg94' check:text='Topics' /&gt;" Guid="9e3a634c-9859-43c1-b478-73c79b1dbe8d" InformativeScreenshot="9f3b6c8d5ff3c2a5e7ee7bd175ad1e04.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - *| Microsoft Copilot Studio' /&gt;" SearchSteps="Selector" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete">
                   <uix:TargetAnchorable.Anchors>
