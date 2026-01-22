@@ -8,7 +8,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1488,7150</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1488,7813</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Editar_ChatBot_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -56,6 +56,7 @@
       <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
       <x:String>System.Xml.Serialization</x:String>
       <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -118,9 +119,10 @@
       <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
       <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Editar_ChatBot" sap:VirtualizedContainerService.HintSize="862,7085" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Editar_ChatBot" sap:VirtualizedContainerService.HintSize="862,7748" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="ArchivoSubido" />
       <Variable x:TypeArguments="x:Boolean" Name="ClickInstructions" />
@@ -131,13 +133,13 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="800,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Editar chatbot...&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Edge: Agents - Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="800,6816" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" ScopeGuid="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Edge: Agents - Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="800,7479" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" ScopeGuid="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="766,6576" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="766,7239" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -247,13 +249,14 @@
               </uix:NClick>
               <uix:NGetUrl CurrentUrl="[out_ChatbotURL]" DisplayName="Get URL - out_ChatbotURL" sap:VirtualizedContainerService.HintSize="494,112" sap2010:WorkflowViewState.IdRef="NGetUrl_1" Version="V3" />
             </Sequence>
-            <Sequence DisplayName="Subir conocimiento" sap:VirtualizedContainerService.HintSize="704,3866" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <Sequence DisplayName="Subir conocimiento" sap:VirtualizedContainerService.HintSize="704,4529" sap2010:WorkflowViewState.IdRef="Sequence_4">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:Boolean" Name="UploadingFiles" />
                 <Variable x:TypeArguments="x:String" Name="CarpetaPadre" />
                 <Variable x:TypeArguments="si:DirectoryInfo" Name="ContentFolder" />
                 <Variable x:TypeArguments="sd:DataTable" Default="[New System.Data.DataTable]" Name="dt_Archivos" />
                 <Variable x:TypeArguments="x:String" Name="Conocimiento" />
+                <Variable x:TypeArguments="x:Int32" Name="CarpetaIndex" />
               </Sequence.Variables>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -292,7 +295,15 @@
                   </uix:TargetAnchorable>
                 </uix:NClick.Target>
               </uix:NClick>
-              <ui:ForEachFileX DisplayName="For Each File in Folder in Temp" Folder="[ContentFolder.FullName]" sap:VirtualizedContainerService.HintSize="642,1196" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+              <Assign DisplayName="Assign Carpeta Index" sap:VirtualizedContainerService.HintSize="642,122" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[CarpetaIndex]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">0</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:ForEachFileX DisplayName="For Each File in Folder in Temp" Folder="[ContentFolder.FullName]" sap:VirtualizedContainerService.HintSize="642,1737" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
                 <ui:ForEachFileX.Body>
                   <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
                     <ActivityAction.Argument1>
@@ -301,42 +312,59 @@
                     <ActivityAction.Argument2>
                       <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
                     </ActivityAction.Argument2>
-                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="592,894" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="592,1435" sap2010:WorkflowViewState.IdRef="Sequence_5">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <If Condition="[Conocimiento.Contains(CurrentFile.Name)]" DisplayName="If - Conocimiento.Contains(CurrentFile.Name)" sap:VirtualizedContainerService.HintSize="530,807" sap2010:WorkflowViewState.IdRef="If_4">
+                      <If Condition="[Conocimiento.Contains(CurrentFile.Name)]" DisplayName="If - Conocimiento.Contains(CurrentFile.Name)" sap:VirtualizedContainerService.HintSize="530,1348" sap2010:WorkflowViewState.IdRef="If_4">
                         <If.Then>
-                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,254.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="Sequence_12">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:LogMessage DisplayName="Archivo Log Message" sap:VirtualizedContainerService.HintSize="354,170" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Ya existe un archivo subido...&quot;]" />
+                            <ui:LogMessage DisplayName="Archivo Log Message" sap:VirtualizedContainerService.HintSize="354,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Ya existe un archivo subido...&quot;]" />
                           </Sequence>
                         </If.Then>
                         <If.Else>
-                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="496,388.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="496,934" sap2010:WorkflowViewState.IdRef="Sequence_13">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'select to browse'" sap:VirtualizedContainerService.HintSize="434,65.33333333333333" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V3">
-                              <uix:NClick.Target>
-                                <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/906600ae-80e6-4759-902d-7ac8e8ae9973/overview" CvTextArea="1650, 631, 104, 15" CvTextArgument="select to browse," CvType="Text" DesignTimeRectangle="1651, 628, 100, 20" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' aaname='select to browse' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' aaname='select to browse' class='fui-Link ___52mpgl0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 figsok6 f1s184ao f1mk8lai fnbmjn9 f1o700av f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a f1ern45e f1n71otn f1h8hb77 f1deefiw' check:text='select to browse' /&gt;" Guid="1f042a20-1cac-4f03-b69d-a4ec0e33ab87" InformativeScreenshot="3cedb8bd85f83aa14d7548d19517ef08.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - * | Microsoft Copilot Studio' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
-                              </uix:NClick.Target>
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </uix:NClick>
-                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Nombre'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,65.33333333333333" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Text="[CurrentFile.FullName]" Version="V3">
+                            <If Condition="[CarpetaIndex&gt;=1]" sap:VirtualizedContainerService.HintSize="434,492" sap2010:WorkflowViewState.IdRef="If_6">
+                              <If.Then>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'browse your device'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NClick_13" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V3">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/e4f42cc5-34a7-4db4-9b8d-563da6aa0752/overview" CvElementArea="473, 286, 983, 76" CvTextArea="958, 329, 121, 16" CvTextArgument="browse your device" CvType="Button" DesignTimeRectangle="959, 326, 119, 20" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' aaname='browse your device' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' aaname='browse your device' class='fui-Link ___52mpgl0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 figsok6 f1s184ao f1mk8lai fnbmjn9 f1o700av f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a f1ern45e f1n71otn f1h8hb77 f1deefiw' check:text='browse your device' /&gt;" Guid="062038f0-5d85-42b4-b3a6-ac82d8a96cda" InformativeScreenshot="4d3458b2cc11d2f1f423feaae27a0085.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview *| Microsoft Copilot Studio' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+                                  </uix:NClick.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NClick>
+                              </If.Then>
+                              <If.Else>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'browse your device'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V3">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/3622aef0-86f4-47b0-bf80-d658257b9897/overview" CvTextArea="890, 451, 104, 14" CvTextArgument="select to browse," CvType="Text" DesignTimeRectangle="891, 448, 100, 20" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='body' tag='BUTTON' type='button' class='fui-Link ___52mpgl0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 figsok6 f1s184ao f1mk8lai fnbmjn9 f1o700av f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a f1ern45e f1n71otn f1h8hb77 f1deefiw' aaname='select to browse' check:innerText='select to browse' /&gt;" Guid="2b678b52-eb6c-4210-8821-7ead3015d042" InformativeScreenshot="3cedb8bd85f83aa14d7548d19517ef08.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - R7869253 | Microsoft Copilot Studio' /&gt;" SearchSteps="FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+                                  </uix:NClick.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NClick>
+                              </If.Else>
+                            </If>
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Nombre'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,65" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Text="[CurrentFile.FullName]" Version="V3">
                               <uix:NTypeInto.Target>
                                 <uix:TargetAnchorable CvElementArea="189, 464, 548, 26" CvType="InputBox" DesignTimeRectangle="190, 465, 545, 24" DesignTimeScaleFactor="1" ElementType="DropDown" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' aaname='Nombre:' cls='ComboBox' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' aaname='Nombre:' cls='ComboBox' /&gt;" Guid="e3d2caf5-28fa-4b9e-95c7-2e041d0e167a" InformativeScreenshot="34cbdee89ae5015006dce367937f4619.png" ScopeSelectorArgument="&lt;wnd app='msedge.exe' cls='#32770' title='Seleccionar archivos que este sitio puede leer' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V3" Visibility="Interactive" />
                               </uix:NTypeInto.Target>
@@ -347,7 +375,7 @@
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
                             </uix:NTypeInto>
-                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Abrir'" sap:VirtualizedContainerService.HintSize="434,65.33333333333333" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V3">
+                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Abrir'" sap:VirtualizedContainerService.HintSize="434,65" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="982170c2-6594-4eb9-9a0a-9b65d62cea88" Version="V3">
                               <uix:NClick.Target>
                                 <uix:TargetAnchorable CvElementArea="746, 493, 90, 27" CvTextArea="777, 500, 28, 12" CvTextArgument="Abrir" CvType="Button" DesignTimeRectangle="747, 494, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Abrir' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Abrir' check:text='unchecked' /&gt;" Guid="3d889557-5730-4abd-b253-316ae9f7ec5f" InformativeScreenshot="79e8b5d07169a63c2283f48a5224578d.png" ScopeSelectorArgument="&lt;wnd app='msedge.exe' cls='#32770' title='Seleccionar archivos que este sitio puede leer' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
                               </uix:NClick.Target>
@@ -358,12 +386,20 @@
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
                             </uix:NClick>
-                            <Assign DisplayName="Assign - ArchivoSubido" sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_2">
+                            <Assign DisplayName="Assign - ArchivoSubido" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Assign_2">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="x:Boolean">[ArchivoSubido]</OutArgument>
                               </Assign.To>
                               <Assign.Value>
                                 <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <Assign DisplayName="Assign Carpeta Index +1" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_4">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[CarpetaIndex]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[CarpetaIndex+1]</InArgument>
                               </Assign.Value>
                             </Assign>
                           </Sequence>

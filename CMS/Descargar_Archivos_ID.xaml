@@ -8,7 +8,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1488,3019</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1488,3633</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Descargar_Archivos_ID_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -111,20 +111,23 @@
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Descargar_Archivos_ID" sap:VirtualizedContainerService.HintSize="1112,2954" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Descargar_Archivos_ID" sap:VirtualizedContainerService.HintSize="1112,3568" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="BotonDescargas" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message Init" sap:VirtualizedContainerService.HintSize="1050,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Descargando archivos &quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: CMS" sap:VirtualizedContainerService.HintSize="1050,2685" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V2" WindowResize="Maximize">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: CMS" sap:VirtualizedContainerService.HintSize="1050,3299" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,2445" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,3059" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="IdServicio" />
               <Variable x:TypeArguments="x:String" Name="NombreArchivo" />
@@ -190,11 +193,40 @@
                 <InArgument x:TypeArguments="x:String">[in_Config("Carpeta_Proceso").ToString+"\"+out_IdDelServicio]</InArgument>
               </Assign.Value>
             </Assign>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'summary-1-19O6J2CT.zip'" sap:VirtualizedContainerService.HintSize="954,197" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Middle" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/3964111/" CvTextArea="2357, 423, 133, 14" CvTextArgument="summary-1-1906J2CT.zip" CvType="Text" DesignTimeRectangle="2358, 424, 130, 12" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='' aaname='summary-*.zip' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='' aaname='summary-*.zip' check:innerText='summary-1-19O6J2CT.zip' /&gt;" Guid="d4af9692-017a-4492-9724-00715cc4637d" InformativeScreenshot="00d1ab363b83edf0988b6d67ffaf4a66.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
-              </uix:NClick.Target>
-            </uix:NClick>
+            <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="954,811" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:03">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,482" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'summary-1-19O6J2CT.zip'" sap:VirtualizedContainerService.HintSize="354,197" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Middle" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/3964111/" CvTextArea="2357, 423, 133, 14" CvTextArgument="summary-1-1906J2CT.zip" CvType="Text" DesignTimeRectangle="2358, 424, 130, 12" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='' aaname='summary-*.zip' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='' aaname='summary-*.zip' check:innerText='summary-1-19O6J2CT.zip' /&gt;" Guid="d4af9692-017a-4492-9724-00715cc4637d" InformativeScreenshot="00d1ab363b83edf0988b6d67ffaf4a66.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NCheckState DisplayName="Check App State '¿Qué quiere'" EnableIfExists="False" EnableIfNotExists="False" Exists="[BotonDescargas]" sap:VirtualizedContainerService.HintSize="354,200" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Timeout="10" Version="V3">
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable CvTextArea="42, 65, 268, 14" CvTextArgument="¿Que quiere hacer con summary-1-UW25VAN.zip?" CvType="Text" DesignTimeRectangle="43, 63, 267, 16" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;ctrl name='Descargas' role='document' /&gt;&lt;ctrl name='summary*zip' role='outline item' /&gt;&lt;ctrl name='¿Qué quiere hacer con summary*zip?' role='text' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Descargas' role='document' /&gt;&lt;ctrl name='summary*zip' role='outline item' /&gt;&lt;ctrl name='¿Qué quiere hacer con summary*zip?' role='text' automationid='' check:fulltext='¿Qué quiere hacer con summary-1-UW25VAN.zip?' /&gt;" Guid="a2e3cbb8-5011-46f4-a271-7864d29e50a2" InformativeScreenshot="c39761e550f4c2e94ea43a23521d88d7.png" ScopeSelectorArgument="&lt;wnd app='msedge.exe' cls='Chrome_WidgetWin_2' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
+                      </uix:NCheckState.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NCheckState>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean">
+                  <ui:CheckTrue DisplayName="Check True - BotonDescargas" ErrorMessage="Boton de guardar como no aparece" Expression="[BotonDescargas]" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+                </ActivityFunc>
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
             <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Misc\Crear_Carpeta_temporal.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="954,153" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Misc\Crear_Carpeta_temporal.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Carpeta">[CarpetaID]</InArgument>
