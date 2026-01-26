@@ -7,7 +7,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>3314,3820</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1668,3780</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Abrir_Copilot_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -114,7 +114,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="1616,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Abriendo Copilot en el navegador&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Agents - Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="1616,3446" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" OpenMode="IfNotOpen" ScopeGuid="d985fd44-a640-4c27-8f52-06d25f115a6e" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Agents - Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="1616,3446" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" OpenMode="IfNotOpen" ScopeGuid="d985fd44-a640-4c27-8f52-06d25f115a6e" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
