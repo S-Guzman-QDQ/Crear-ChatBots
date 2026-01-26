@@ -7,7 +7,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>510,756</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1488,756</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Actualizar_Archivo_Registro_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -96,7 +96,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="458,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Actualizando archivo registros&quot;]" />
-    <ui:RetryScope DisplayName="Retry Scope Write cell" sap:VirtualizedContainerService.HintSize="458,422" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="10.00:00:00">
+    <ui:RetryScope DisplayName="Retry Scope Write cell" sap:VirtualizedContainerService.HintSize="458,422" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:10">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
           <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,224" sap2010:WorkflowViewState.IdRef="Sequence_2">
