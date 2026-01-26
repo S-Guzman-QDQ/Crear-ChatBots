@@ -1,11 +1,11 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Publicar_ChatBot" this:Publicar_ChatBot.in_URL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/4ba8c3ab-8dac-4ad0-963f-67bc0115f9c7/overview" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Publicar_ChatBot" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_URL" Type="InArgument(x:String)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1102,3889.3333333333335</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1488,3924</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Publicar_ChatBot_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -110,7 +110,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Publicar_ChatBot" sap:VirtualizedContainerService.HintSize="1112,3824.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Publicar_ChatBot" sap:VirtualizedContainerService.HintSize="1112,3779" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="SummaryReady" />
       <Variable x:TypeArguments="x:Boolean" Name="ContactReady" />
@@ -120,36 +120,37 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="1050,184.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Publicando chatbot en Copilot...&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Overview - 1-GE63EPA | Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="1050,3552" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="b913a4ee-884a-449f-9e7f-643802fe3595" Version="V2">
+    <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="1050,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Publicando chatbot en Copilot...&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: Overview - 1-GE63EPA | Microsoft Copilot Studio" sap:VirtualizedContainerService.HintSize="1050,3510" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="b913a4ee-884a-449f-9e7f-643802fe3595" Timeout="120" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,3310" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,3270" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="ArchivoSummary" />
               <Variable x:TypeArguments="x:Int32" Name="indexDoWhile" />
+              <Variable x:TypeArguments="x:String" Name="CurrentURL" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Validando Log Message" sap:VirtualizedContainerService.HintSize="954,187.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Validando si archivos cargaron...&quot;]" />
-            <ui:InterruptibleDoWhile Condition="[Not (SummaryReady and ContactReady)]" CurrentIndex="[indexDoWhile]" DisplayName="Do While Validar archivos cargados" sap:VirtualizedContainerService.HintSize="954,1646" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_2" MaxIterations="15">
+            <ui:LogMessage DisplayName="Validando Log Message" sap:VirtualizedContainerService.HintSize="954,183" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Validando si archivos cargaron...&quot;]" />
+            <ui:InterruptibleDoWhile Condition="[Not (SummaryReady and ContactReady)]" CurrentIndex="[indexDoWhile]" DisplayName="Do While Validar archivos cargados" sap:VirtualizedContainerService.HintSize="954,1620" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_2" MaxIterations="15">
               <ui:InterruptibleDoWhile.Body>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="700,1490" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="700,1466" sap2010:WorkflowViewState.IdRef="Sequence_8">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Delay DisplayName=" Delay 10 seconds" Duration="00:00:10" sap:VirtualizedContainerService.HintSize="638,132" sap2010:WorkflowViewState.IdRef="Delay_1" />
-                  <uix:NCheckState DisplayName="Check App State 'summary_1-GE63EPA.txt'" Exists="[SummaryReady]" sap:VirtualizedContainerService.HintSize="638,408.6666666666667" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Timeout="30" Version="V3">
+                  <Delay DisplayName=" Delay 10 seconds" Duration="00:00:10" sap:VirtualizedContainerService.HintSize="638,130" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                  <uix:NCheckState DisplayName="Check App State 'summary_1-GE63EPA.txt'" Exists="[SummaryReady]" sap:VirtualizedContainerService.HintSize="638,400" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Timeout="30" Version="V3">
                     <uix:NCheckState.IfExists>
-                      <ui:LogMessage DisplayName="Summary LogMessage" sap:VirtualizedContainerService.HintSize="334,147.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Archivo summary esta listo&quot;]" />
+                      <ui:LogMessage DisplayName="Summary LogMessage" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Archivo summary esta listo&quot;]" />
                     </uix:NCheckState.IfExists>
                     <uix:NCheckState.Target>
                       <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/adc5e402-be48-40ae-b9d9-319d6904d327/overview" CvTextArea="1540, 897, 39, 16" CvTextArgument="Ready" CvType="Text" DesignTimeRectangle="1515, 894, 63, 20" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl aaname='Ready' tag='DIV' idx='1' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Ready' tag='DIV' type='' class='___f75rwy0 f22iagw f17spjyx f122n59 fz5stix' check:text='Ready' /&gt;" Guid="a1b324b5-4b06-481b-a4fd-f4bf137c468e" InformativeScreenshot="12f411e7f166864747145f901702f350.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - *| Microsoft Copilot Studio' /&gt;" SearchSteps="Selector, CV" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete">
@@ -161,9 +162,9 @@
                       </uix:TargetAnchorable>
                     </uix:NCheckState.Target>
                   </uix:NCheckState>
-                  <uix:NCheckState DisplayName="Check App State 'summary_1-GE63EPA.txt'" Exists="[ContactReady]" sap:VirtualizedContainerService.HintSize="638,408.6666666666667" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Version="V3">
+                  <uix:NCheckState DisplayName="Check App State 'summary_1-GE63EPA.txt'" Exists="[ContactReady]" sap:VirtualizedContainerService.HintSize="638,400" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Version="V3">
                     <uix:NCheckState.IfExists>
-                      <ui:LogMessage DisplayName="Contacto LogMessage" sap:VirtualizedContainerService.HintSize="334,147.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Archivo contacto  esta listo&quot;]" />
+                      <ui:LogMessage DisplayName="Contacto LogMessage" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Archivo contacto  esta listo&quot;]" />
                     </uix:NCheckState.IfExists>
                     <uix:NCheckState.Target>
                       <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/adc5e402-be48-40ae-b9d9-319d6904d327/overview" CvTextArea="1540, 945, 39, 16" CvTextArgument="Ready" CvType="Text" DesignTimeRectangle="1515, 942, 63, 20" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl aaname='Ready' tag='DIV' idx='2' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Ready' tag='DIV' type='' class='___f75rwy0 f22iagw f17spjyx f122n59 fz5stix' check:text='Ready' /&gt;" Guid="934f5f46-ad79-463f-be21-6dad4ac32fd3" InformativeScreenshot="c05434bf5814845dffc81cbac58203ea.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - *| Microsoft Copilot Studio' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete">
@@ -175,19 +176,19 @@
                       </uix:TargetAnchorable>
                     </uix:NCheckState.Target>
                   </uix:NCheckState>
-                  <If Condition="[Not (SummaryReady and ContactReady)]" DisplayName="If - Not (SummaryReady and ContactReady)" sap:VirtualizedContainerService.HintSize="638,456" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If Condition="[Not (SummaryReady and ContactReady)]" DisplayName="If - Not (SummaryReady and ContactReady)" sap:VirtualizedContainerService.HintSize="638,451" sap2010:WorkflowViewState.IdRef="If_1">
                     <If.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,192" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="Sequence_10">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <uix:NNavigateBrowser Action="Refresh" DisplayName="Navigate Browser - Refresh" sap:VirtualizedContainerService.HintSize="354,107.33333333333333" sap2010:WorkflowViewState.IdRef="NNavigateBrowser_1" Version="V3" />
+                        <uix:NNavigateBrowser Action="Refresh" DisplayName="Navigate Browser - Refresh" sap:VirtualizedContainerService.HintSize="354,105" sap2010:WorkflowViewState.IdRef="NNavigateBrowser_1" Version="V3" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,101.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,100" sap2010:WorkflowViewState.IdRef="Sequence_11">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -199,19 +200,19 @@
                 </Sequence>
               </ui:InterruptibleDoWhile.Body>
             </ui:InterruptibleDoWhile>
-            <If Condition="[Not (SummaryReady and ContactReady)]" DisplayName="If - Not (SummaryReady and ContactReady)" sap:VirtualizedContainerService.HintSize="954,480.6666666666667" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[Not (SummaryReady and ContactReady)]" DisplayName="If - Not (SummaryReady and ContactReady)" sap:VirtualizedContainerService.HintSize="954,476" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,199.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,198" sap2010:WorkflowViewState.IdRef="Sequence_12">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw SE - Archivos no cargaron correctamente" Exception="[New SystemException(&quot;Archivos no cargaron correctamente&quot;)]" sap:VirtualizedContainerService.HintSize="354,114.66666666666667" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                  <Throw DisplayName="Throw SE - Archivos no cargaron correctamente" Exception="[New SystemException(&quot;Archivos no cargaron correctamente&quot;)]" sap:VirtualizedContainerService.HintSize="354,113" sap2010:WorkflowViewState.IdRef="Throw_1" />
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,101.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,100" sap2010:WorkflowViewState.IdRef="Sequence_13">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -220,12 +221,12 @@
                 </Sequence>
               </If.Else>
             </If>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Publish'" sap:VirtualizedContainerService.HintSize="954,199.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Version="V3">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Publish'" sap:VirtualizedContainerService.HintSize="954,197" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Version="V3">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/5aae81e9-52c1-4c3e-96c8-d42ec806124a/overview" CvElementArea="3115, 143, 100, 35" CvTextArea="3141, 154, 47, 13" CvTextArgument="Publish" CvType="Button" DesignTimeRectangle="3117, 145, 96, 32" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-label='Publish' tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Publish' tag='BUTTON' type='button' class='fui-Button r1alrhcs' aaname='Publish' check:innerText='Publish' /&gt;" Guid="60dd76c4-fb41-42bf-97a5-31742cb61eeb" InformativeScreenshot="e960a69e0a1a66d31a738d106f41322a.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - prueba_rpa1 | Microsoft Copilot Studio' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="5" DisplayName="Click 'Publish'" sap:VirtualizedContainerService.HintSize="954,199.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Timeout="60" Version="V3">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="5" DisplayName="Click 'Publish'" sap:VirtualizedContainerService.HintSize="954,197" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="b913a4ee-884a-449f-9e7f-643802fe3595" Timeout="60" Version="V3">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="https://copilotstudio.microsoft.com/environments/Default-42f6c2d1-4757-470b-a00c-df43f3e8c347/bots/5aae81e9-52c1-4c3e-96c8-d42ec806124a/overview" CvElementArea="1801, 855, 99, 35" CvTextArea="1826, 866, 49, 13" CvTextArgument="Publish" CvType="Button" DesignTimeRectangle="1803, 857, 96, 32" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Publish' parentid='body' tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Publish' parentid='body' tag='BUTTON' type='button' class='fui-Button r1alrhcs ___1akj6hk ffp7eso f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1phragk f15wkkf3 f1s2uweq fr80ssc f1ukrpxl fecsdlb f1rq72xc fnp9lpt f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1d6v5y2 f1rirnrt f1uu00uk fkvaka8 f1ux7til f9a0qzu f1lkg8j3 fkc42ay fq7113v ff1wgvm fiob0tu f1j6scgf f1x4h75k f4xjyn1 fbgcvur f1ks1yx8 f1o6qegi fcnxywj fmxjhhp f9ddjv3 f17t0x8g f194v5ow f1qgg65p fk7jm04 fhgccpy f32wu9k fu5nqqq f13prjl2 f1czftr5 f1nl83rv f12k37oa fr96u23' check:innerText='Publish' /&gt;" Guid="aa8b4a7b-af56-45c9-a9a1-a0d558a549f7" InformativeScreenshot="300c408698a386121008635b496b4d24.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Overview - prueba_rpa1 | Microsoft Copilot Studio' /&gt;" SearchSteps="Selector" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete" />
               </uix:NClick.Target>
