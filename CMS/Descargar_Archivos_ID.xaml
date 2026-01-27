@@ -8,7 +8,7 @@
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1488,3850</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>1488,3965</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Descargar_Archivos_ID_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -109,10 +109,9 @@
       <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
       <AssemblyReference>Descargar_Archivos_Edge</AssemblyReference>
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
-      <AssemblyReference>GlobalVariablesT1PNoYwrqg</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Descargar_Archivos_ID" sap:VirtualizedContainerService.HintSize="1112,3785" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Descargar_Archivos_ID" sap:VirtualizedContainerService.HintSize="1112,3900" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="BotonDescargas" />
     </Sequence.Variables>
@@ -122,13 +121,13 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message Init" sap:VirtualizedContainerService.HintSize="1050,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Descargando archivos &quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: CMS" sap:VirtualizedContainerService.HintSize="1050,3516" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V2" WindowResize="Maximize">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Edge: CMS" sap:VirtualizedContainerService.HintSize="1050,3631" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,3276" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1016,3391" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="IdServicio" />
               <Variable x:TypeArguments="x:String" Name="NombreArchivo" />
@@ -271,13 +270,25 @@
               </If.Else>
             </If>
             <ui:LogMessage DisplayName="Cambiando estado Log Message" sap:VirtualizedContainerService.HintSize="954,183" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Cambiando estado a in progress&quot;]" />
-            <uix:NCheckState DisplayName="Check App State 'In Progress'" sap:VirtualizedContainerService.HintSize="954,414" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
+            <uix:NCheckState DisplayName="Check App State 'In Progress'" sap:VirtualizedContainerService.HintSize="954,711" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
               <uix:NCheckState.IfExists>
-                <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="3" DisplayName="Click 'In Progress'" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
-                  <uix:NClick.Target>
-                    <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/4123506/" DesignTimeRectangle="1725, 427, 135, 40" DesignTimeScaleFactor="1.2000000476837158" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='                                                                *' parentid='content' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='                                                                *' parentid='content' tag='A' type='' class='load-modal btn btn-default ' check:innerText='In Progress' /&gt;" Guid="4b78e0b3-18f1-4685-998d-229a70bd318d" InformativeScreenshot="1a3323ad9a15616434e05079916732fb.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V3" Visibility="Interactive" />
-                  </uix:NClick.Target>
-                </uix:NClick>
+                <Sequence sap:VirtualizedContainerService.HintSize="450,469" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="3" DisplayName="Click 'In Progress'" sap:VirtualizedContainerService.HintSize="388,197" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/4123506/" DesignTimeRectangle="1725, 427, 135, 40" DesignTimeScaleFactor="1.2000000476837158" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='                                                                *' parentid='content' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='                                                                *' parentid='content' tag='A' type='' class='load-modal btn btn-default ' check:innerText='In Progress' /&gt;" Guid="4b78e0b3-18f1-4685-998d-229a70bd318d" InformativeScreenshot="1a3323ad9a15616434e05079916732fb.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V3" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Guardar'" sap:VirtualizedContainerService.HintSize="388,182" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/4123506/" CvElementArea="1297, 761, 96, 44" CvTextArea="1311, 773, 66, 16" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="1299, 763, 92, 40" DesignTimeScaleFactor="1.2000000476837158" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='btn btn-default btn-default btn-primary' aaname='Guardar' check:innerText='Guardar' /&gt;" Guid="ee6410f2-6b81-4c41-865c-a8a767329fd4" InformativeScreenshot="e1a9f1b5961a0376c6826cfbd86aee59.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
               </uix:NCheckState.IfExists>
               <uix:NCheckState.IfNotExists>
                 <ui:LogMessage DisplayName="LogMessage In Progress" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Activadad ya se encuentra en in progress&quot;]" />
@@ -286,11 +297,6 @@
                 <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/4184213/" CvTextArea="1789, 347, 72, 16" CvTextArgument="In Progress" CvType="Text" DesignTimeRectangle="1762, 337, 112, 34" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl parentid='content' tag='A' visibleinnertext=' In Progress' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='content' tag='A' visibleinnertext=' In Progress' type='' class='load-modal btn btn-default ' aaname='                                                                                       In Progress                                                                              ' check:text='In Progress' /&gt;" Guid="2a064f28-5d7e-4f42-985a-e833af6f4a28" InformativeScreenshot="6043b5759860d28287358342aefb2b8b.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" />
               </uix:NCheckState.Target>
             </uix:NCheckState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Guardar'" sap:VirtualizedContainerService.HintSize="954,182" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="a6d609f4-7bf5-4fef-81e7-5b5dc96233ac" Version="V3">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="https://cms.qdqmedia.com/workflow/activity/4123506/" CvElementArea="1297, 761, 96, 44" CvTextArea="1311, 773, 66, 16" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="1299, 763, 92, 40" DesignTimeScaleFactor="1.2000000476837158" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='btn btn-default btn-default btn-primary' aaname='Guardar' check:innerText='Guardar' /&gt;" Guid="ee6410f2-6b81-4c41-865c-a8a767329fd4" InformativeScreenshot="e1a9f1b5961a0376c6826cfbd86aee59.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='CMS' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V3" Visibility="Interactive" WaitForReadyArgument="Complete" />
-              </uix:NClick.Target>
-            </uix:NClick>
           </Sequence>
         </ActivityAction>
       </uix:NApplicationCard.Body>
